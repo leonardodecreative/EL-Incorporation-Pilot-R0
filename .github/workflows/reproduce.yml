@@ -1,0 +1,32 @@
+name: Reproduce the numerical incorporation pilot
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the archived evidence
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 run.py --smoke
+          python3 audit.py
+      - name: Replay and compare the fixed pilot
+        run: |
+          python3 run.py --output repeat
+          cmp evidence/fixtures.json repeat/fixtures.json
+          cmp evidence/precommit.json repeat/precommit.json
+          cmp evidence/summary.json repeat/summary.json
+          gzip -dc evidence/receipts.jsonl.gz > repeat/archived-receipts.jsonl
+          gzip -dc repeat/receipts.jsonl.gz > repeat/replayed-receipts.jsonl
+          cmp repeat/archived-receipts.jsonl repeat/replayed-receipts.jsonl

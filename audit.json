@@ -1,0 +1,36 @@
+{
+  "checkpoint_count": 960,
+  "node_ticks": 230400,
+  "events": {
+    "seek": 35712,
+    "hold": 70560,
+    "pickup": 18432,
+    "carry": 36864,
+    "incorporated": 18432,
+    "scheduled_hold": 23040,
+    "matched_cost": 18144,
+    "queue_copy": 4608,
+    "disconnected": 4608
+  },
+  "scores": {
+    "donor": 0,
+    "intact": 95,
+    "queue": 95,
+    "shuffled": 31
+  },
+  "abstentions": {
+    "blocked": 96,
+    "empty": 96,
+    "intact": 1,
+    "queue": 1
+  },
+  "donor_correct": 95,
+  "donor_tested": 95,
+  "mean_squared_error_per_vector": {
+    "donor": 247.07195984993447,
+    "intact": 9.599186012383838,
+    "queue": 9.599186012383838,
+    "shuffled": 125.32805824059477
+  },
+  "misses": []
+}

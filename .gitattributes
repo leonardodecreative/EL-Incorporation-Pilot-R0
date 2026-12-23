@@ -1,0 +1,6 @@
+# Preserve the exact bytes in the recorded source and evidence digests.
+PROTOCOL.md -text
+run.py -text
+audit.py -text
+audit.json -text
+evidence/** -text
